@@ -3,15 +3,17 @@ import { GeistSans } from "geist/font/sans";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { company } from "@/config/company";
-import { indexingEnabled, siteUrl } from "@/lib/metadata";
+import { indexingEnabled, siteName, siteUrl } from "@/lib/metadata";
 import "./globals.css";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Odirico | Built to own. Built to endure.",
-    template: "%s | Odirico",
+    default: siteName,
+    template: "%s | " + company.name,
   },
   description: company.description,
+  applicationName: siteName,
+  manifest: "/site.webmanifest",
   robots: { index: indexingEnabled, follow: indexingEnabled },
   icons: {
     icon: [

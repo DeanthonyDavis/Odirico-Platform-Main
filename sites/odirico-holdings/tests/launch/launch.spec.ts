@@ -1,16 +1,14 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
-import { mkdir } from "node:fs/promises";
 
 test("disabled launch accepts no inquiries and exposes no private routes", async ({ page, request }, info) => {
-  await mkdir("docs/screenshots", { recursive: true });
   for (const path of ["/contact", "/acquisitions"]) {
     await page.goto(path);
     await expect(page.getByRole("status")).toContainText("Inquiries are not open yet");
     await expect(page.locator("form, input, textarea")).toHaveCount(0);
     expect((await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa"]).analyze()).violations).toEqual([]);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
-    await page.screenshot({ path: `docs/screenshots/launch-${path.slice(1)}-${info.project.name}.png`, fullPage: true, animations: "disabled" });
+    await page.screenshot({ path: info.outputPath(`launch-${path.slice(1)}.png`), fullPage: true, animations: "disabled" });
   }
   const result = await request.post("/api/inquiries", { data: { message: "Synthetic test. No delivery authorized." } });
   expect(result.status()).toBe(503);
@@ -22,6 +20,11 @@ test("disabled launch accepts no inquiries and exposes no private routes", async
 
 test("production metadata and retired worker are correct", async ({ page, request }) => {
   await page.goto("/");
+  await expect(page).toHaveTitle("Odirico Holdings");
+  await expect(page.locator('meta[name="application-name"]')).toHaveAttribute("content", "Odirico Holdings");
+  const manifest = await (await request.get("/site.webmanifest")).json();
+  expect(manifest.name).toBe("Odirico Holdings");
+  expect(manifest.scope).toBe("/");
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", /^https:\/\/odirico\.com\/?$/);
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "index, follow");
   await expect(page.locator("h1")).toContainText("ŌDIRICO");
@@ -35,6 +38,7 @@ test("production metadata and retired worker are correct", async ({ page, reques
   expect(worker.headers()["cache-control"]).toContain("no-store");
   expect(await worker.text()).toContain("self.registration.unregister()");
   expect(await worker.text()).toContain('caches.delete("odirico-platform-shell-v1")');
+  expect(await worker.text()).toContain("self.clients.claim()");
   for (const path of ["/privacy", "/terms"]) {
     await page.goto(path);
     await expect(page.locator("main")).not.toContainText(/review draft|placeholder|must be confirmed/);

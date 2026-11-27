@@ -1,0 +1,12 @@
+{
+  "id": "/",
+  "name": "Odirico Holdings",
+  "short_name": "Odirico",
+  "start_url": "/",
+  "scope": "/",
+  "display": "browser",
+  "icons": [
+    { "src": "/icons/odirico-macron.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "/icons/odirico-macron-apple.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}
