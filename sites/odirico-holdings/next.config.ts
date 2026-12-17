@@ -3,6 +3,13 @@ import type { NextConfig } from "next";
 const config: NextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
+  async rewrites() {
+    return [
+      { source: "/life", destination: "/life/index.html" },
+      { source: "/life/:section(apps|download|features|pricing|resources)", destination: "/life/:section/index.html" },
+      { source: "/life/apps/:app([a-z][a-z0-9-]*)", destination: "/life/apps/:app/index.html" },
+    ];
+  },
   async headers() {
     const production = process.env.NODE_ENV === "production";
     const csp = [
