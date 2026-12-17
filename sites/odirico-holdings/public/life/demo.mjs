@@ -33,6 +33,8 @@ if (demo) {
     }
   };
   function draw(tab) {
+    const link = demo.querySelector(".screen-link");
+    if (link && tabs.some(t => t.dataset.tab === tab)) link.href = "/life/screens/" + tab + ".png";
     for (const t of tabs) t.setAttribute("aria-pressed", String(tab === t.dataset.tab));
     clearInterval(interval);
     const goto = (k, label) => `<button class="try" data-next="${k}">${label} →</button>`;
@@ -292,6 +294,10 @@ if (demo) {
     }
   });
   draw(demo.dataset.demo);
+  if (sample.childElementCount) {
+    demo.querySelector(".window").hidden = false;
+    demo.querySelector("[data-still]")?.remove();
+  }
 }
 
 const chooser = document.querySelector("[data-chooser]");
@@ -327,4 +333,6 @@ if (chooser) {
     }
   };
   fill(requested.length === 1 ? requested[0] : "study");
+  chooser.querySelector("[data-selector]")?.removeAttribute("hidden");
+  chooser.querySelector("[data-static-accounts]")?.remove();
 }

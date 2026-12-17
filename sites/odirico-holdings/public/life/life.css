@@ -1,4 +1,11 @@
 @font-face{font-family:Geist;src:url(Geist.woff2) format("woff2");font-weight:100 900;font-display:swap}
+[hidden]{display:none!important}
+.demo [data-still]{margin:0}
+.demo [data-still] img{display:block;width:100%;height:auto}
+.demo figcaption{font-size:.9rem;padding:16px 20px;color:var(--muted);border-top:1px solid var(--line)}
+.screen-link,.realm-link{display:flex;align-items:center;min-height:44px;color:var(--accent);font-weight:520}
+.screen-link{font-size:.83rem;margin-block:-9px}
+.realm-link{border-top:1px solid var(--line)}
 *{box-sizing:border-box}body{font:16px/1.55 Geist,system-ui,sans-serif;color:#182734;background:#fcfcfb;margin:0;--ink:#182734;--muted:#53636c;--accent:#20577d;--line:#d9e0e2}
 button,a,input,textarea{font:inherit;color:inherit}a{text-decoration:none}a:hover{text-decoration:underline}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #14679b;outline-offset:3px}button{border:0;background:none}
 .wrap{max-width:1380px;padding-inline:clamp(22px,5vw,76px);margin:auto}.mast{border-bottom:1px solid var(--line)}
