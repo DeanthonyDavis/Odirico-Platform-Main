@@ -29,3 +29,36 @@ h2{font-size:clamp(2rem,3.3vw,3.4rem);text-wrap:balance}
 @media(max-width:1030px){.wrap{padding-inline:28px}.hero{grid-template-columns:1fr;gap:44px}.hero .intro{max-width:710px}h1{font-size:clamp(3rem,7vw,4.6rem)}.sample{padding:30px}.side{min-width:180px}.intro>p:not(.kicker){max-width:55ch}.cart{min-height:147px}}
 @media(max-width:840px){.mast .wrap{flex-wrap:wrap;padding-top:14px;gap:5px}.mast nav{order:3;width:100%;justify-content:space-between;gap:7px;flex-wrap:wrap}.mast .actions{gap:14px}.mast .primary{padding:9px 13px;font-size:.88rem}.band{grid-template-columns:1fr;gap:10px}.sample{padding:24px}.intro{padding-block:46px}.side{min-width:0}.hero{padding-block:52px}.catalog{gap:12px}.wordmark{font-size:1.05rem;gap:7px}.wordmark img{width:26px;height:26px}}
 @media(max-width:620px){.wrap{padding-inline:18px}.window{display:block;min-height:0}.side{flex-direction:row;flex-wrap:wrap;border-radius:0;border:0;padding:5px}.side strong,.side img{display:none}.side button{font-size:.77rem;padding:5px 8px;justify-content:center;flex:auto}.sample{padding:20px;font-size:.94rem}.sample h2{font-size:1.44rem}.cart{min-height:100px}.demo-head{padding:12px 15px}.hero{gap:28px}.mast nav{font-size:.78rem}.intro>p:not(.kicker){margin:18px 0}.intro .actions{margin-top:20px}.primary,.secondary{padding:9px 13px;font-size:.86rem}.kicker{margin-bottom:14px}.band{margin-bottom:40px;padding-block:36px}.wrap:is(footer){margin-top:56px}footer span{display:none}h1{font-size:clamp(2.65rem,11.8vw,3.6rem)}.catalog article{padding:20px}.signin{font-size:.8rem}}
+
+.preview-stat,.agenda>div,.milestone{display:flex;align-items:center;gap:12px;min-height:48px;flex-wrap:wrap}
+.preview-stat{justify-content:space-between;border-top:1px solid var(--line)}
+.sample #limit{width:100%;margin-block:8px;min-height:44px;accent-color:var(--accent)}
+#amount{float:right}
+.agenda{margin-bottom:12px}.agenda>div{padding:6px 12px;border-left:3px solid var(--accent);background:#f0f6fa;margin-block:5px;border-radius:4px 9px 9px 4px}
+.agenda strong{min-width:54px;font-variant-numeric:tabular-nums}
+.day-plot{display:flex;gap:4px;margin-block:18px}
+.day-plot button{flex:1;min-width:0;display:grid;gap:6px;text-align:center;font-size:.8rem;align-items:end;border:1px solid transparent;padding:9px 2px;border-radius:8px;color:var(--accent);background:#f6f9fb}
+.day-plot button[aria-pressed=true],.day-plot button:hover{border-color:var(--accent);background:#dfeaf2;color:#173c57}
+.day-plot svg{height:96px;max-width:100%;margin:auto}
+.sample progress{width:100%;margin-block:14px;accent-color:var(--accent)}
+.milestone{border-bottom:1px solid var(--line);cursor:pointer;flex-wrap:nowrap}
+.milestone input{accent-color:var(--accent);width:18px;height:18px;flex:none}
+.writing{margin-block:14px;display:block}.writing textarea{min-height:114px}
+.note-map{margin-block:20px;text-align:center}
+.note-map strong{display:inline-block;padding:10px 18px;background:#20577d;border-radius:10px;color:white}
+.note-map svg{display:block;width:100%;height:38px;color:#779bb4}
+.note-map .choices{margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.note-map .choices button{font-size:clamp(.8rem,1vw,.89rem);padding:3px;overflow-wrap:anywhere}
+.install-guide .demo{max-width:620px;width:100%;justify-self:end}
+.pick-app{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(188px,100%),1fr));gap:16px}
+.pick-app label{font-weight:560;min-width:0;font-size:.9rem}
+.pick-app select{display:block;width:100%;padding:10px 8px;border:1px solid #8ba0ac;border-radius:9px;margin-top:7px;background:white;font:inherit;font-size:1rem;font-weight:430;min-height:48px;color:inherit}
+.pick-app select:focus-visible,.devices summary:focus-visible{outline:3px solid #14679b;outline-offset:3px}
+.install-guide .sample .actions{gap:10px;margin-top:18px;flex-wrap:wrap}
+[data-realm],[data-copied]{font-size:.89rem;margin-top:16px;color:var(--muted)}
+[data-copied]:empty{margin:0}
+.devices details{border-bottom:1px solid var(--line);padding:12px 0}
+.devices summary{font-size:1.1rem;font-weight:590;cursor:pointer;line-height:1.5;padding-block:10px}
+.devices p{margin-bottom:8px}
+@media(max-width:1030px){.install-guide .demo{justify-self:start}}
+@media(max-width:420px){.note-map .choices{grid-template-columns:1fr}.note-map svg{display:none}.note-map strong{margin-bottom:10px}.demo-head{gap:8px;flex-wrap:wrap}.mast .wordmark{white-space:normal}.mast .actions{flex-wrap:wrap}.sample .choices button{min-width:0}}
