@@ -1,0 +1,20 @@
+{
+  "kind": "tasks#tasks",
+  "items": [
+    {
+      "kind": "tasks#task",
+      "title": "Review Newton’s second law",
+      "status": "needsAction"
+    },
+    {
+      "kind": "tasks#task",
+      "title": "Plan a practice session",
+      "status": "needsAction"
+    },
+    {
+      "kind": "tasks#task",
+      "title": "Read the example",
+      "status": "completed"
+    }
+  ]
+}
